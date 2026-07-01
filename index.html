@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Estimation Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===================== CALCULATOR SCREEN ===================== -->
+  <section id="calculatorScreen" class="screen">
+
+    <header class="app-header">
+      <h1 class="app-title">Estimation Calculator</h1>
+      <button id="openSettingsBtn" class="icon-btn" aria-label="Open settings" title="Settings">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main class="content">
+
+      <!-- Width -->
+      <div class="field-row">
+        <label class="field-label" for="widthInput">Width</label>
+        <div class="unit-picker">
+          <label class="unit-picker-label" for="unitSelect">Unit</label>
+          <select id="unitSelect" class="unit-select">
+            <option value="ft">ft</option>
+            <option value="in">in</option>
+            <option value="m">m</option>
+          </select>
+        </div>
+      </div>
+      <input type="text" inputmode="decimal" id="widthInput" class="text-input" placeholder="Enter width">
+      <p class="error-msg" id="widthError"></p>
+
+      <!-- Height -->
+      <label class="field-label" for="heightInput">Height</label>
+      <input type="text" inputmode="decimal" id="heightInput" class="text-input" placeholder="Enter height">
+      <p class="error-msg" id="heightError"></p>
+
+      <!-- Area -->
+      <label class="field-label" id="areaLabel" for="areaOutput">Total Area in sq. ft</label>
+      <input type="text" id="areaOutput" class="text-input readonly-input" readonly value="0">
+
+      <!-- Window Type -->
+      <div class="option-block">
+        <label class="field-label muted" for="windowTypeSelect">Window Type</label>
+        <div class="option-row">
+          <select id="windowTypeSelect" class="option-select">
+            <option value="openable">Openable</option>
+            <option value="slider">Slider</option>
+          </select>
+          <div class="cost-box" id="windowCostBox">
+            <span class="cost-value" id="windowCostValue">0</span>
+          </div>
+        </div>
+        <p class="rate-caption" id="windowRateCaption">cost per sq.ft <span id="windowRateValue">0</span>Rs</p>
+      </div>
+
+      <!-- Track -->
+      <div class="option-block">
+        <label class="field-label muted" for="trackSelect">Track</label>
+        <div class="option-row">
+          <select id="trackSelect" class="option-select">
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+          <div class="cost-box" id="trackCostBox">
+            <span class="cost-value" id="trackCostValue">0</span>
+          </div>
+        </div>
+        <p class="rate-caption" id="trackRateCaption">cost per sq.ft <span id="trackRateValue">0</span>Rs</p>
+      </div>
+
+      <!-- Glass Type -->
+      <div class="option-block">
+        <label class="field-label muted" for="glassTypeSelect">Glass Type</label>
+        <div class="option-row">
+          <select id="glassTypeSelect" class="option-select">
+            <option value="option1">Option 1</option>
+            <option value="option2">Option 2</option>
+            <option value="option3">Option 3</option>
+            <option value="option4">Option 4</option>
+          </select>
+          <div class="cost-box" id="glassCostBox">
+            <span class="cost-value" id="glassCostValue">0</span>
+          </div>
+        </div>
+        <p class="rate-caption" id="glassRateCaption">cost per sq.ft <span id="glassRateValue">0</span>Rs</p>
+      </div>
+
+      <!-- Total cost -->
+      <p class="field-label muted total-cost-label">Total Cost</p>
+      <div class="total-cost-card" id="totalCostCard">
+        <span id="totalCostValue">0</span>
+      </div>
+
+      <!-- Buttons -->
+      <button id="calculateBtn" class="btn btn-primary" disabled>Calculate</button>
+      <button id="clearBtn" class="btn btn-clear">Clear</button>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    </main>
+  </section>
+
+  <!-- ===================== SETTINGS SCREEN ===================== -->
+  <section id="settingsScreen" class="screen hidden">
+
+    <header class="app-header">
+      <button id="backBtn" class="icon-btn" aria-label="Back to calculator" title="Back">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"></path>
+          <path d="M12 19l-7-7 7-7"></path>
+        </svg>
+      </button>
+      <h1 class="app-title">Estimation Calculator</h1>
+      <span class="icon-btn-spacer" aria-hidden="true"></span>
+    </header>
+
+    <main class="content">
+
+      <button id="editBtn" class="btn btn-edit">Edit</button>
+
+      <h2 class="section-title">Window Type</h2>
+      <div class="price-row">
+        <label class="price-label" for="priceOpenable">Openable</label>
+        <input type="text" inputmode="decimal" id="priceOpenable" class="price-input" disabled>
+      </div>
+      <div class="price-row">
+        <label class="price-label" for="priceSlider">Slider</label>
+        <input type="text" inputmode="decimal" id="priceSlider" class="price-input" disabled>
+      </div>
+
+      <h2 class="section-title">Track</h2>
+      <div class="price-row">
+        <label class="price-label" for="priceTrack2">2</label>
+        <input type="text" inputmode="decimal" id="priceTrack2" class="price-input" disabled>
+      </div>
+      <div class="price-row">
+        <label class="price-label" for="priceTrack3">3</label>
+        <input type="text" inputmode="decimal" id="priceTrack3" class="price-input" disabled>
+      </div>
+
+      <h2 class="section-title">Glass Type</h2>
+      <div class="price-row">
+        <label class="price-label" for="priceGlass1">Option 1</label>
+        <input type="text" inputmode="decimal" id="priceGlass1" class="price-input" disabled>
+      </div>
+      <div class="price-row">
+        <label class="price-label" for="priceGlass2">Option 2</label>
+        <input type="text" inputmode="decimal" id="priceGlass2" class="price-input" disabled>
+      </div>
+      <div class="price-row">
+        <label class="price-label" for="priceGlass3">Option 3</label>
+        <input type="text" inputmode="decimal" id="priceGlass3" class="price-input" disabled>
+      </div>
+      <div class="price-row">
+        <label class="price-label" for="priceGlass4">Option 4</label>
+        <input type="text" inputmode="decimal" id="priceGlass4" class="price-input" disabled>
+      </div>
+
+      <button id="saveBtn" class="btn btn-save">Save</button>
+
+      <div id="settingsToast" class="toast" role="status" aria-live="polite"></div>
+
+    </main>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
